@@ -1,11 +1,13 @@
 
 * Build kl26z bootloader
 * Build kl26z_microbit_if 
-* Activate Python virtual environment
+* Activate Python virtual environment. In PowerShell:
     ```
-    cd \venv\Scripts\
-    ./activate.ps1
-    cd ../../ 
+    .\venv\Scripts\activate.ps1
+    ```
+    Or Command Prompt:
+    ```
+    venv\Scripts\activate.bat
     ```
 * Go into the tools directory
     ```
@@ -19,5 +21,8 @@
     ```
     python combine_images.py --hex kl26z_bl.hex --hex kl26z_microbit_if.hex --hex settings.hex --output_file firmware_image.hex
     ```
-
+* Once you are done, exit the virtualenv
+    ```
+    deactivate
+    ```
 

@@ -1,6 +1,8 @@
-
-* Build kl26z bootloader
-* Build kl26z_microbit_if 
+* Create a folder called `hex` in the project root directory
+* Build kl26z bootloader project
+    * Copy the kl26z_bl.hex to the `hex` folder
+* Build kl26z microbit interface project
+    * Copy the kl26z_microbit_if.hex to the `hex` folder
 * Activate Python virtual environment. In PowerShell:
     ```
     .\venv\Scripts\activate.ps1
@@ -9,17 +11,13 @@
     ```
     venv\Scripts\activate.bat
     ```
-* Go into the tools directory
-    ```
-    cd tools
-    ```
 * Create the ROM config settings (address from https://github.com/ARMmbed/DAPLink/blob/master/source/hic_hal/freescale/kl26z/daplink_addr.h#L45)
     ```
-    python generate_config.py --addr 0x1FC00 --auto_rst 1 --automation_allowed 0 --overflow_detect 0
+    python tools/generate_config.py --addr 0x1FC00 --auto_rst 1 --automation_allowed 0 --overflow_detect 0 --output_file hex/settings.hex
     ```
 * Combine all the hex images
     ```
-    python combine_images.py --hex kl26z_bl.hex --hex kl26z_microbit_if.hex --hex settings.hex --output_file firmware_image.hex
+    python tools/combine_images.py --hex hex/kl26z_bl.hex --hex hex/kl26z_microbit_if.hex --hex hex/settings.hex --output_file hex/full_firmware_image.hex
     ```
 * Once you are done, exit the virtualenv
     ```

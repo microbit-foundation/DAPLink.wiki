@@ -1,3 +1,5 @@
+Instructions to build full images (bootloader + interface + settings) for the micro:bit kl26z interface chip:
+
 * Create a folder called `hex` in the project root directory
 * Build kl26z bootloader project
     * Copy the kl26z_bl.hex to the `hex` folder

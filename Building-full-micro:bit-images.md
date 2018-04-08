@@ -26,3 +26,9 @@ Instructions to build full images (bootloader + interface + settings) for the mi
     deactivate
     ```
 
+
+### Notes on building 0241 image
+
+* Need to add this patch: Unique ID: 9900000040294e45003d60180000002d0000000097969901
+* generate_config.py script does not have the `overflow_detect` flag
+
